@@ -220,7 +220,6 @@ static async Task<string> InspectProjectReferencesAsync(string filePath)
         var projectReferences = doc.Descendants("ProjectReference")
             .Select(pr => pr.Attribute("Include")?.Value)
             .Where(include => include != null)
-            .Select(include => include!)
             .ToList();
 
         return JsonSerializer.Serialize(new

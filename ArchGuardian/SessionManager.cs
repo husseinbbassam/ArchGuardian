@@ -17,7 +17,7 @@ public class SessionManager
     public static async Task<string> SaveSessionAsync(string sessionId, string folderPath)
     {
         var sessionData = new SessionData(sessionId, folderPath, DateTime.UtcNow);
-        var fileName = $"archguardian_{DateTime.Now:yyyyMMdd_HHmmss}{SessionFileExtension}";
+        var fileName = $"archguardian_{DateTime.UtcNow:yyyyMMdd_HHmmss}{SessionFileExtension}";
         var filePath = Path.Combine(Environment.CurrentDirectory, fileName);
 
         var json = JsonSerializer.Serialize(sessionData, new JsonSerializerOptions { WriteIndented = true });
